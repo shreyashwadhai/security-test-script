@@ -6,6 +6,6 @@ config/targets.json
 !.env.example
 *.tmp
 *.bak
-REPORT_*.md
-REPORT_*.html
-REPORT_*.pdf
+REPORT.md
+REPORT.html
+REPORT.pdf
