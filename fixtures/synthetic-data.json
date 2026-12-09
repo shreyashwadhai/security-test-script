@@ -1,0 +1,22 @@
+{
+  "_notice": "SYNTHETIC TEST PAYLOADS ONLY - NON-DESTRUCTIVE",
+  "records": [
+    {
+      "id": "syn-rec-001",
+      "ownerId": "syn-user-a",
+      "tenantId": "syn-tenant-alpha",
+      "title": "Synthetic Alpha Record"
+    },
+    {
+      "id": "syn-rec-002",
+      "ownerId": "syn-user-b",
+      "tenantId": "syn-tenant-beta",
+      "title": "Synthetic Beta Record"
+    }
+  ],
+  "benignUploadSample": {
+    "filename": "synthetic-safe.txt",
+    "mimeType": "text/plain",
+    "content": "Synthetic QA verification artifact."
+  }
+}

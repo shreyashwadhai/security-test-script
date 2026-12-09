@@ -1,0 +1,15 @@
+{
+  "name": "vitrified-security-qa-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authorized, multi-language Python Security & QA Auditor with console dashboard and single REPORT.md output.",
+  "scripts": {
+    "security:test": "python security_audit.py --profile standard",
+    "security:quick": "python security_audit.py --profile quick",
+    "security:standard": "python security_audit.py --profile standard",
+    "security:deep": "python security_audit.py --profile deep",
+    "security:report": "python security_audit.py --profile deep --formats md,html,pdf",
+    "security:python": "python security_audit.py --profile deep",
+    "test": "python -m unittest tests/test_security_audit.py -v"
+  }
+}

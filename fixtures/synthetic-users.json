@@ -1,0 +1,26 @@
+{
+  "_notice": "SYNTHETIC FIXTURES ONLY - NOT REAL ACCOUNTS OR CREDENTIALS",
+  "users": [
+    {
+      "id": "syn-user-a",
+      "tenantId": "syn-tenant-alpha",
+      "role": "user",
+      "email": "synthetic-user-a@example.invalid",
+      "passwordEnvVar": "SYNTHETIC_USER_A_PASS"
+    },
+    {
+      "id": "syn-user-b",
+      "tenantId": "syn-tenant-beta",
+      "role": "user",
+      "email": "synthetic-user-b@example.invalid",
+      "passwordEnvVar": "SYNTHETIC_USER_B_PASS"
+    },
+    {
+      "id": "syn-admin",
+      "tenantId": "syn-tenant-alpha",
+      "role": "admin",
+      "email": "synthetic-admin@example.invalid",
+      "passwordEnvVar": "SYNTHETIC_ADMIN_PASS"
+    }
+  ]
+}

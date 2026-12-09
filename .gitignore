@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+config/targets.json
+.env
+.env.*
+!.env.example
+*.tmp
+*.bak
+REPORT_*.md
+REPORT_*.html
+REPORT_*.pdf

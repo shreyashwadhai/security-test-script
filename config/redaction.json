@@ -1,0 +1,105 @@
+{
+  "description": "Patterns and field keys redacted at source before logging or writing reports.",
+  "sensitiveKeyNames": [
+    "password",
+    "passwd",
+    "pwd",
+    "secret",
+    "token",
+    "access_token",
+    "refresh_token",
+    "id_token",
+    "api_key",
+    "apikey",
+    "authorization",
+    "cookie",
+    "set-cookie",
+    "x-api-key",
+    "x-auth-token",
+    "private_key",
+    "client_secret",
+    "session",
+    "sessionid",
+    "csrf",
+    "dsn",
+    "connection_string",
+    "database_url",
+    "mongodb_uri",
+    "redis_url"
+  ],
+  "secretPatterns": [
+    {
+      "id": "SEC-AWS-ACCESS-KEY",
+      "name": "AWS Access Key ID",
+      "severity": "HIGH",
+      "regex": "\\b(A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}\\b"
+    },
+    {
+      "id": "SEC-GITHUB-TOKEN",
+      "name": "GitHub Token",
+      "severity": "HIGH",
+      "regex": "\\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{20,}\\b"
+    },
+    {
+      "id": "SEC-GITHUB-PAT",
+      "name": "GitHub Fine-Grained PAT",
+      "severity": "HIGH",
+      "regex": "\\bgithub_pat_[A-Za-z0-9_]{22,}\\b"
+    },
+    {
+      "id": "SEC-OPENAI-KEY",
+      "name": "OpenAI / AI Provider Key",
+      "severity": "HIGH",
+      "regex": "\\bsk-(proj-|live-|test-)?[A-Za-z0-9_-]{20,}\\b"
+    },
+    {
+      "id": "SEC-ANTHROPIC-KEY",
+      "name": "Anthropic API Key",
+      "severity": "HIGH",
+      "regex": "\\bsk-ant-[A-Za-z0-9_-]{20,}\\b"
+    },
+    {
+      "id": "SEC-GOOGLE-API-KEY",
+      "name": "Google API Key",
+      "severity": "HIGH",
+      "regex": "\\bAIza[0-9A-Za-z\\-_]{35}\\b"
+    },
+    {
+      "id": "SEC-STRIPE-KEY",
+      "name": "Stripe Live/Test Secret Key",
+      "severity": "HIGH",
+      "regex": "\\b(sk|rk)_(live|test)_[0-9a-zA-Z]{20,}\\b"
+    },
+    {
+      "id": "SEC-SLACK-TOKEN",
+      "name": "Slack Token",
+      "severity": "HIGH",
+      "regex": "\\bxox[baprs]-[0-9A-Za-z-]{10,}\\b"
+    },
+    {
+      "id": "SEC-PRIVATE-KEY",
+      "name": "PEM Private Key Header",
+      "severity": "CRITICAL",
+      "regex": "-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----"
+    },
+    {
+      "id": "SEC-JWT",
+      "name": "JSON Web Token",
+      "severity": "MEDIUM",
+      "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b"
+    },
+    {
+      "id": "SEC-DB-URI-CREDS",
+      "name": "Database Connection URI with Credentials",
+      "severity": "HIGH",
+      "regex": "\\b(?:mongodb(?:\\+srv)?|postgres(?:ql)?|mysql|redis|amqps?)://[^\\s:@/'\"]+:[^\\s@/'\"]+@[^\\s/'\"]+"
+    },
+    {
+      "id": "SEC-GENERIC-ASSIGNMENT",
+      "name": "Hardcoded Secret Assignment",
+      "severity": "MEDIUM",
+      "regex": "(?i)(?:api[_-]?key|secret[_-]?key|jwt[_-]?secret|client[_-]?secret|auth[_-]?token|private[_-]?key|db[_-]?password)\\s*[:=]\\s*['\"][^'\"\\n]{8,}['\"]"
+    }
+  ],
+  "placeholderAllowlistRegex": "(?i)(example|placeholder|changeme|your[_-]?|dummy|synthetic|test[_-]?only|redacted|xxxx|<[^>]+>|\\$\\{[^}]+\\}|process\\.env\\.|os\\.environ)"
+}

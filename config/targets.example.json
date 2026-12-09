@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Copy to config/targets.json only for explicitly authorized environments. Never commit real credentials or unapproved remote hosts.",
+  "defaultMode": "local-only",
+  "localTargets": [
+    {
+      "id": "local-web",
+      "url": "http://127.0.0.1:3000",
+      "environment": "local",
+      "disposable": true,
+      "notes": "Default local frontend/API target when running locally"
+    },
+    {
+      "id": "local-api",
+      "url": "http://127.0.0.1:8000",
+      "environment": "local",
+      "disposable": true,
+      "notes": "Optional local backend target"
+    }
+  ],
+  "remoteAllowlist": [
+    {
+      "id": "staging-example-disabled",
+      "enabled": false,
+      "hostname": "staging.example.invalid",
+      "allowedIPs": [],
+      "environment": "staging",
+      "disposable": true,
+      "writtenAuthorizationRef": "REQUIRED: Ticket/Approval ID",
+      "approvedBy": "REQUIRED: Owner Name",
+      "testWindowUtc": {
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-01-01T04:00:00Z"
+      },
+      "permittedCategories": [
+        "headers",
+        "tls",
+        "passive-http"
+      ],
+      "rateLimit": {
+        "maxRequestsPerSecond": 2,
+        "maxTotalRequests": 50
+      }
+    }
+  ],
+  "database": {
+    "allowDestructiveChecks": false,
+    "requireDisposableDbNamePattern": "(test|local|dev|sandbox|ci|ephemeral)"
+  },
+  "syntheticAuth": {
+    "enabled": false,
+    "loginPath": "/api/auth/login",
+    "profilePath": "/api/auth/me",
+    "resourcePathTemplate": "/api/items/{id}",
+    "adminPath": "/api/admin/users",
+    "fixtureFile": "fixtures/synthetic-users.json"
+  }
+}
